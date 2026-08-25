@@ -1,0 +1,1777 @@
+:root {
+  --bg: #f4f9ff;
+  --surface: rgba(252, 254, 255, 0.92);
+  --surface-strong: #ffffff;
+  --surface-soft: #e7f2ff;
+  --text: #17324d;
+  --muted: #58718a;
+  --line: rgba(35, 112, 181, 0.14);
+  --line-strong: rgba(35, 112, 181, 0.23);
+  --accent: #2f83d4;
+  --accent-soft: #dceeff;
+  --accent-warm: #4a9de6;
+  --accent-warm-soft: #e3f2ff;
+  --accent-lilac: #8ec5f5;
+  --accent-lilac-soft: #edf7ff;
+  --shadow: 0 22px 55px rgba(24, 82, 132, 0.1);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Avenir Next", "Neue Haas Grotesk Text Pro", "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(214, 237, 255, 0.92), transparent 32%),
+    radial-gradient(circle at top right, rgba(226, 242, 255, 0.84), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(221, 240, 255, 0.88), transparent 28%),
+    linear-gradient(180deg, #ffffff 0%, #f4f9ff 54%, #eef7ff 100%);
+}
+
+code,
+th,
+.mono {
+  font-family: "SF Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.page-shell {
+  width: calc(100vw - 2rem);
+  margin: 0 auto;
+  padding: 2.4rem 0 4rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 1.25rem;
+  align-items: stretch;
+  margin-bottom: 1.1rem;
+}
+
+.hero-copy,
+.panel {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy {
+  padding: 2rem;
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(238, 234, 255, 0.9)),
+    rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(12px);
+}
+
+.eyebrow,
+.section-label,
+.note-label,
+.result-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 11ch;
+  margin-top: 0.55rem;
+  font-size: clamp(3rem, 5.2vw, 5.15rem);
+  line-height: 0.94;
+}
+
+h2 {
+  font-size: 1.65rem;
+}
+
+h3 {
+  font-size: 1.08rem;
+}
+
+.lede {
+  max-width: 56ch;
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 1.04rem;
+}
+
+.hero-purpose {
+  margin-top: 1rem;
+  color: #5b5ca2;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.panel {
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+}
+
+.upload-panel {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(239, 235, 255, 0.94)),
+    var(--surface);
+}
+
+.panel-meta,
+.dropzone-copy,
+.status-detail,
+.marker-sub,
+.source-tag,
+.result-copy,
+.gene-group-copy,
+.gene-ms,
+.chrom-count,
+.chrom-label {
+  color: var(--muted);
+}
+
+.dropzone {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 1.55rem 1.15rem;
+  border-radius: calc(var(--radius-lg) - 4px);
+  border: 1.5px dashed rgba(143, 159, 232, 0.52);
+  background:
+    radial-gradient(circle at top, rgba(226, 231, 255, 0.95), transparent 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(240, 236, 255, 0.86));
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+  transform: translateY(-2px);
+  border-color: rgba(143, 159, 232, 0.8);
+  box-shadow: 0 18px 32px rgba(143, 159, 232, 0.14);
+  background:
+    radial-gradient(circle at top, rgba(226, 231, 255, 1), transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(240, 236, 255, 0.92));
+}
+
+.dropzone-kicker,
+.dropzone-meta {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.upload-panel.is-uploaded {
+  border-color: rgba(47, 143, 91, 0.5);
+  background: linear-gradient(145deg, rgba(248, 255, 250, 0.96), rgba(222, 247, 230, 0.94));
+}
+
+.upload-panel.is-uploaded .section-label,
+.upload-panel.is-uploaded h2,
+.upload-panel.is-uploaded .file-status p:first-child {
+  color: #197544;
+}
+
+.upload-panel.is-uploaded .dropzone {
+  border-color: rgba(47, 143, 91, 0.52);
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.upload-panel.is-reading { opacity: 0.82; }
+
+.dropzone-kicker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.dropzone-title {
+  max-width: 19ch;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.dropzone-copy {
+  max-width: 34ch;
+}
+
+.dropzone-meta {
+  color: var(--accent-warm);
+  font-weight: 700;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.file-status {
+  min-height: 1.5rem;
+}
+
+.status-detail:empty { display: none; }
+
+#status-text {
+  font-weight: 700;
+}
+
+.main-flow {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel-heading,
+.disclosure-panel summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.glossary-card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(102, 100, 145, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(240, 236, 255, 0.95));
+}
+
+.glossary-term {
+  margin-bottom: 0.45rem;
+  color: #4f57a5;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.glossary-visual {
+  padding: 0.45rem;
+  border-radius: 14px;
+  border: 1px solid rgba(102, 100, 145, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.glossary-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.glossary-figure text {
+  fill: #58639e;
+  font-family: "SF Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.relationship-diagram {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.95rem;
+  padding: 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(102, 100, 145, 0.12);
+  background:
+    radial-gradient(circle at top left, rgba(226, 231, 255, 0.92), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(240, 236, 255, 0.96));
+}
+
+.relationship-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.relationship-copy {
+  color: var(--muted);
+}
+
+.relationship-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.relationship-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(102, 100, 145, 0.14);
+  background: rgba(255, 255, 255, 0.82);
+  color: #5560a2;
+  font-weight: 700;
+}
+
+.relationship-node.emphasis {
+  background: linear-gradient(180deg, rgba(183, 154, 232, 0.2), rgba(143, 159, 232, 0.22));
+  color: #4f57a5;
+}
+
+.relationship-arrow {
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.relationship-sequence {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.sequence-card,
+.relationship-detail {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(102, 100, 145, 0.12);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.sequence-label,
+.relationship-detail-kicker {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sequence-rows,
+.relationship-detail-grid {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.sequence-row {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.sequence-base {
+  display: inline-grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(102, 100, 145, 0.12);
+  background: rgba(231, 234, 255, 0.9);
+  color: #58639e;
+  font-family: "SF Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+  font-weight: 700;
+}
+
+.sequence-base.is-focus {
+  background: #7ea0ff;
+  color: #ffffff;
+}
+
+.sequence-base.is-alt {
+  background: #8b66ec;
+  color: #ffffff;
+}
+
+.sequence-note,
+.relationship-detail p {
+  color: var(--muted);
+}
+
+.relationship-detail-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.relationship-detail strong {
+  display: block;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 1rem;
+}
+
+.figure-bg {
+  fill: rgba(248, 249, 255, 0.92);
+}
+
+.figure-highlight {
+  fill: rgba(226, 231, 255, 0.78);
+}
+
+.figure-line,
+.figure-connector,
+.figure-handle {
+  stroke-linecap: round;
+}
+
+.figure-line {
+  stroke: rgba(113, 126, 181, 0.42);
+  stroke-width: 6;
+}
+
+.figure-connector {
+  stroke: rgba(113, 126, 181, 0.5);
+  stroke-width: 3;
+}
+
+.figure-handle {
+  stroke: rgba(113, 126, 181, 0.7);
+  stroke-width: 6;
+}
+
+.figure-base-row circle,
+.figure-mini-point {
+  fill: rgba(231, 234, 255, 0.96);
+}
+
+.figure-base-focus {
+  fill: #7ea0ff;
+}
+
+.figure-base-alt {
+  fill: #8b66ec;
+}
+
+.figure-text-invert {
+  fill: #ffffff;
+}
+
+.figure-zoom {
+  fill: rgba(255, 255, 255, 0.9);
+  stroke: rgba(113, 126, 181, 0.35);
+  stroke-width: 4;
+}
+
+.figure-mini-point.focus {
+  fill: #8b66ec;
+}
+
+.figure-chromosome {
+  fill: rgba(231, 234, 255, 0.96);
+}
+
+.figure-nerve-glow {
+  fill: none;
+  stroke: rgba(122, 124, 232, 0.14);
+  stroke-linecap: round;
+  stroke-width: 30;
+}
+
+.figure-axon {
+  fill: none;
+  stroke: #d59f70;
+  stroke-linecap: round;
+  stroke-width: 10;
+}
+
+.figure-myelin ellipse {
+  fill: rgba(132, 196, 255, 0.88);
+  stroke: rgba(255, 255, 255, 0.94);
+  stroke-width: 4;
+}
+
+.figure-myelin-gap {
+  fill: rgba(255, 228, 214, 0.95);
+  stroke: rgba(255, 255, 255, 0.94);
+  stroke-width: 4;
+}
+
+.figure-nerve-core {
+  fill: #d59f70;
+}
+
+.summary-card,
+.gene-group,
+.result-callout,
+.result-card,
+.notes-grid article,
+.gene-card,
+.table-empty,
+.chromosome-empty {
+  border: 1px solid rgba(63, 74, 70, 0.08);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.summary-card {
+  min-height: 146px;
+  padding: 1rem;
+}
+
+.summary-card span {
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.summary-card strong {
+  display: block;
+  margin: 0.8rem 0 0.45rem;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.summary-card.accent {
+  background: linear-gradient(145deg, rgba(226, 231, 255, 0.92), rgba(255, 255, 255, 0.66));
+}
+
+.summary-card.teal {
+  background: linear-gradient(145deg, rgba(237, 228, 255, 0.92), rgba(255, 255, 255, 0.64));
+}
+
+.summary-card.gold {
+  background: linear-gradient(145deg, rgba(240, 236, 255, 0.94), rgba(255, 255, 255, 0.68));
+}
+
+.result-explanation,
+.result-card-grid,
+.dna-snapshots,
+.dna-card-grid,
+.gene-groups,
+.gene-cards,
+.notes-grid,
+.chromosome-view {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.result-callout,
+.result-card,
+.gene-group,
+.notes-grid article {
+  padding: 1rem;
+}
+
+.result-callout {
+  background:
+    radial-gradient(circle at top left, rgba(226, 231, 255, 0.95), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(237, 228, 255, 0.8), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(241, 238, 255, 0.96));
+  padding: 0.88rem 0.96rem;
+}
+
+.result-callout h3 {
+  margin-top: 0.45rem;
+  font-size: 1.24rem;
+}
+
+.result-callout p + p {
+  margin-top: 0.46rem;
+}
+
+.result-card-grid,
+.dna-card-grid,
+.notes-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gene-groups {
+  grid-template-columns: 1fr;
+  gap: 0.72rem;
+}
+
+.result-card-label,
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.24rem 0.56rem;
+  background: rgba(143, 159, 232, 0.16);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.result-card strong {
+  display: block;
+  margin: 0.55rem 0 0.35rem;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 1.08rem;
+}
+
+.dna-intro {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(108, 106, 168, 0.1);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at top left, rgba(226, 231, 255, 0.9), transparent 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(243, 240, 255, 0.96));
+}
+
+.dna-card {
+  display: grid;
+  gap: 0.78rem;
+  padding: 0.92rem;
+  border: 1px solid rgba(108, 106, 168, 0.1);
+  border-radius: var(--radius-md);
+  background: rgba(248, 246, 255, 0.98);
+}
+
+.dna-card.match {
+  background:
+    radial-gradient(circle at top right, rgba(183, 154, 232, 0.22), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(244, 239, 255, 0.98));
+}
+
+.dna-card.partial_match {
+  background:
+    radial-gradient(circle at top right, rgba(143, 159, 232, 0.2), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 255, 0.98));
+}
+
+.dna-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.dna-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.dna-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.dna-study-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid rgba(108, 106, 168, 0.12);
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 0.76rem;
+}
+
+.dna-study-pill.is-proxy {
+  color: #5c3ea7;
+  background: rgba(237, 228, 255, 0.86);
+}
+
+.dna-copy-grid {
+  display: grid;
+  gap: 0.62rem;
+}
+
+.dna-copy-row {
+  display: grid;
+  grid-template-columns: minmax(86px, 104px) minmax(0, 1fr) auto;
+  gap: 0.58rem;
+  align-items: center;
+}
+
+.dna-copy-label,
+.dna-copy-state {
+  font-size: 0.78rem;
+}
+
+.dna-copy-label {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.dna-copy-state {
+  color: var(--muted);
+  text-transform: lowercase;
+}
+
+.dna-copy-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dna-copy-line {
+  height: 8px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(226, 231, 255, 0.35), rgba(237, 228, 255, 0.8), rgba(226, 231, 255, 0.35));
+  border: 1px solid rgba(108, 106, 168, 0.08);
+}
+
+.dna-copy-base {
+  display: inline-grid;
+  place-items: center;
+  width: 2.05rem;
+  height: 2.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(108, 106, 168, 0.12);
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 10px 18px rgba(51, 58, 82, 0.08);
+}
+
+.dna-copy-base.is-match {
+  background: linear-gradient(180deg, rgba(183, 154, 232, 0.95), rgba(143, 159, 232, 0.95));
+  color: #ffffff;
+}
+
+.dna-copy-base.is-other {
+  background: rgba(255, 255, 255, 0.92);
+  color: #52607f;
+}
+
+.dna-card-note {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.gene-group {
+  display: grid;
+  gap: 0.66rem;
+  padding: 0.88rem 0.92rem;
+}
+
+.gene-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.72rem;
+}
+
+.gene-group-head > div {
+  display: grid;
+  gap: 0.24rem;
+}
+
+.gene-group-count,
+.gene-proxy-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.28rem 0.62rem;
+  border: 1px solid rgba(108, 106, 168, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  color: #5b5991;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.gene-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.72rem;
+}
+
+.gene-cards.is-solo {
+  grid-template-columns: 1fr;
+}
+
+.gene-card {
+  display: grid;
+  gap: 0.58rem;
+  padding: 0.82rem;
+  background: rgba(245, 243, 255, 0.98);
+}
+
+.gene-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.gene-card h3 {
+  margin: 0;
+}
+
+.gene-card-meta {
+  margin-top: 0.18rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.gene-card-block {
+  display: grid;
+  gap: 0.22rem;
+  padding: 0.52rem 0.58rem;
+  border-radius: calc(var(--radius-md) - 8px);
+  border: 1px solid rgba(108, 106, 168, 0.1);
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.gene-card-kicker {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gene-card-flow {
+  background: linear-gradient(180deg, rgba(237, 228, 255, 0.72), rgba(255, 255, 255, 0.82));
+}
+
+.gene-flow {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.gene-flow-head {
+  margin: 0;
+  font-weight: 700;
+  color: #5b5991;
+}
+
+.gene-flow-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.52rem;
+  align-items: start;
+}
+
+.gene-flow-arrow {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.gene-role,
+.gene-ms {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.38;
+}
+
+.gene-role {
+  color: var(--text);
+}
+
+.pathway-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: #155e9d;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pathway-chain span {
+  padding: 0.18rem 0.38rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.pathway-chain i { color: var(--accent); font-style: normal; }
+
+.gene-details {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.gene-details summary { cursor: pointer; color: #155e9d; font-weight: 700; }
+.gene-details p { margin: 0.5rem 0; line-height: 1.45; }
+
+.table-controls {
+  min-width: min(100%, 280px);
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: inherit;
+  font: inherit;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: rgba(143, 159, 232, 0.5);
+  box-shadow: 0 0 0 4px rgba(143, 159, 232, 0.12);
+}
+
+.search-input:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+.filter-row {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.filter-row.is-disabled {
+  opacity: 0.62;
+}
+
+.filter-chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  color: var(--muted);
+  font: inherit;
+  padding: 0.44rem 0.8rem;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.filter-chip.active {
+  color: var(--text);
+  background: rgba(143, 159, 232, 0.16);
+  border-color: rgba(143, 159, 232, 0.34);
+}
+
+.table-wrap {
+  overflow: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(63, 74, 70, 0.08);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Keep the original marker table, but make the long list easy to scan. */
+.table-panel .table-wrap {
+  max-height: 38rem;
+  overscroll-behavior: contain;
+}
+
+.allele-example {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.gene-card.has-detected-marker {
+  border-color: rgba(79, 87, 165, 0.55);
+  box-shadow: 0 0 0 2px rgba(143, 159, 232, 0.18), var(--shadow);
+}
+
+.pathway-result-schema {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.pathway-result-schema.is-detected {
+  border-color: rgba(79, 87, 165, 0.48);
+  background: rgba(226, 231, 255, 0.48);
+}
+
+.pathway-result-schema.is-unavailable { color: var(--muted); }
+
+.pathway-result-schema dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.pathway-result-schema dl div {
+  padding: 0.45rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.pathway-result-schema dt {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pathway-result-schema dd { margin: 0.2rem 0 0; font-weight: 700; }
+
+/* The older layout uses a few direct colour values; keep its design but align
+   those details with the blue palette too. */
+.hero-copy,
+.glossary-card,
+.relationship-diagram {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(225, 242, 255, 0.9));
+}
+
+.relationship-node.emphasis,
+.filter-chip.active,
+.pathway-result-schema.is-detected {
+  color: #155e9d;
+  background: rgba(220, 239, 255, 0.78);
+}
+
+.gene-card.has-detected-marker {
+  border-color: rgba(29, 117, 194, 0.58);
+  box-shadow: 0 0 0 2px rgba(104, 180, 239, 0.2), var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.95rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(63, 74, 70, 0.07);
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: rgba(247, 245, 255, 0.98);
+  color: var(--muted);
+  z-index: 1;
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.header-help {
+  cursor: help;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+tbody tr:hover {
+  background: rgba(226, 231, 255, 0.3);
+}
+
+.marker-cell,
+.marker-meta,
+.explanation-cell {
+  display: grid;
+}
+
+.marker-cell {
+  gap: 0.25rem;
+}
+
+.marker-meta {
+  gap: 0.4rem;
+}
+
+.marker-meta,
+.legend span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.marker-cell strong {
+  font-size: 0.98rem;
+}
+
+.marker-sub {
+  font-size: 0.84rem;
+}
+
+.category-pill {
+  padding: 0.18rem 0.5rem;
+  text-transform: none;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 0.36rem 0.68rem;
+  font-size: 0.81rem;
+  font-weight: 700;
+}
+
+.status-badge::before {
+  content: "";
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 38, 36, 0.2);
+}
+
+.status-badge.match {
+  background: rgba(164, 132, 233, 0.34);
+  color: #5c3ea7;
+}
+
+.status-badge.match::before {
+  background: var(--accent-warm);
+}
+
+.status-badge.partial_match {
+  background: rgba(143, 159, 232, 0.3);
+  color: #4867b6;
+}
+
+.status-badge.partial_match::before {
+  background: var(--accent);
+}
+
+.status-badge.no_match {
+  background: rgba(207, 205, 233, 0.38);
+  color: #54546e;
+}
+
+.status-badge.no_match::before {
+  background: var(--accent-lilac);
+}
+
+.status-badge.no_call,
+.status-badge.missing_from_file {
+  background: rgba(229, 229, 241, 0.9);
+  color: var(--muted);
+}
+
+.status-badge.no_call::before,
+.status-badge.missing_from_file::before {
+  background: transparent;
+  border-style: dashed;
+}
+
+.explanation-cell {
+  gap: 0.34rem;
+}
+
+.source-tag {
+  font-size: 0.78rem;
+  font-style: italic;
+}
+
+.source-meta {
+  display: grid;
+  gap: 0.14rem;
+}
+
+.source-caption {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.source-link,
+.inline-link {
+  color: #6c6aa8;
+  text-decoration-color: rgba(108, 106, 168, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.source-link {
+  width: fit-content;
+  font-size: 0.84rem;
+}
+
+.source-link:hover,
+.inline-link:hover {
+  color: #54528c;
+  text-decoration-color: rgba(84, 82, 140, 0.7);
+}
+
+.resource-list {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.disclosure-panel summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.disclosure-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.disclosure-panel[open] .summary-arrow {
+  transform: rotate(45deg);
+  background: rgba(143, 159, 232, 0.16);
+}
+
+.disclosure-body {
+  padding-top: 0.95rem;
+}
+
+.legend {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.legend-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.legend-pair span {
+  width: 0.74rem;
+  height: 0.74rem;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 38, 36, 0.2);
+  background: #e8eaf8;
+}
+
+.legend-pair.full span {
+  background: #8b66ec;
+}
+
+.legend-pair.partial span:first-child {
+  background: #7ea0ff;
+}
+
+.legend-pair.nocall span {
+  background: transparent;
+  border-style: dashed;
+}
+
+.legend-pair.missing span {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(130, 136, 176, 0.48);
+  border-style: dotted;
+}
+
+.chromosome-view {
+  gap: 0.7rem;
+}
+
+.chromosome-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.chromosome-graph-panel,
+.chromosome-card-block {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.chromosome-note strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.chromosome-note p {
+  color: var(--muted);
+}
+
+.chromosome-graph {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.chrom-graph-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 120px) minmax(0, 1fr) minmax(240px, 300px);
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(102, 100, 145, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(242, 240, 255, 0.94));
+}
+
+.chrom-graph-meta strong {
+  display: block;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.chrom-graph-meta span,
+.chrom-graph-scale {
+  color: var(--muted);
+}
+
+.chrom-graph-track-wrap {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.chrom-graph-lanes {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.chrom-graph-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.chrom-graph-track {
+  position: relative;
+  min-height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(102, 100, 145, 0.12);
+  overflow: visible;
+  background:
+    linear-gradient(90deg, rgba(226, 231, 255, 0.4), rgba(237, 228, 255, 0.6)),
+    rgba(255, 255, 255, 0.74);
+}
+
+.chrom-graph-track::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  transform: translateY(-50%);
+  background: rgba(102, 100, 145, 0.14);
+}
+
+.chrom-graph-dot {
+  position: absolute;
+  top: 50%;
+  width: 0.82rem;
+  height: 0.82rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 14px rgba(42, 48, 78, 0.12);
+  background: #e8eaf8;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.chrom-graph-dot.found-strong {
+  background: #8b66ec;
+}
+
+.chrom-graph-dot.found-soft {
+  background: #7ea0ff;
+}
+
+.chrom-graph-dot.copy-empty {
+  background: #e8eaf8;
+  border-color: rgba(171, 177, 211, 0.9);
+}
+
+.chrom-graph-dot.copy-unknown {
+  background: #f5f5fb;
+  border-color: rgba(102, 100, 145, 0.42);
+  border-style: dashed;
+}
+
+.chrom-graph-dot.copy-missing {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(130, 136, 176, 0.48);
+  border-style: dotted;
+}
+
+.chrom-graph-dot.status-no_match {
+  z-index: 1;
+}
+
+.chrom-graph-dot.status-missing_from_file {
+  z-index: 2;
+}
+
+.chrom-graph-dot.status-no_call {
+  z-index: 3;
+}
+
+.chrom-graph-dot.status-partial_match {
+  z-index: 4;
+}
+
+.chrom-graph-dot.status-match {
+  z-index: 5;
+}
+
+.chrom-graph-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.chromosome-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.chromosome-empty,
+.table-empty {
+  padding: 1rem;
+}
+
+.chromosome-empty strong,
+.table-empty strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.chrom-card {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(102, 100, 145, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(242, 240, 255, 0.94));
+}
+
+.chrom-card-header strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.chrom-label {
+  font-weight: 700;
+}
+
+.chrom-stat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chrom-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.chrom-stat-pill i,
+.chrom-marker-dot {
+  width: 0.58rem;
+  height: 0.58rem;
+  border-radius: 999px;
+  display: inline-block;
+  border: 1px solid rgba(31, 38, 36, 0.15);
+}
+
+.chrom-stat-pill.match,
+.chrom-marker-dot.match {
+  background: rgba(164, 132, 233, 0.3);
+  color: #5c3ea7;
+}
+
+.chrom-stat-pill.match i,
+.chrom-marker-dot.match {
+  background: #9c7bea;
+}
+
+.chrom-stat-pill.partial_match,
+.chrom-marker-dot.partial_match {
+  background: rgba(143, 159, 232, 0.28);
+  color: #4867b6;
+}
+
+.chrom-stat-pill.partial_match i,
+.chrom-marker-dot.partial_match {
+  background: #7e97ef;
+}
+
+.chrom-stat-pill.no_match,
+.chrom-marker-dot.no_match {
+  background: rgba(207, 205, 233, 0.38);
+  color: #54546e;
+}
+
+.chrom-stat-pill.no_match i,
+.chrom-marker-dot.no_match {
+  background: #b5b8cb;
+}
+
+.chrom-stat-pill.no_call,
+.chrom-marker-dot.no_call {
+  background: rgba(229, 229, 241, 0.9);
+  color: var(--muted);
+}
+
+.chrom-stat-pill.no_call i,
+.chrom-marker-dot.no_call {
+  background: transparent;
+  border-style: dashed;
+}
+
+.chrom-stat-pill.missing_from_file,
+.chrom-marker-dot.missing_from_file {
+  background: rgba(245, 245, 251, 0.92);
+  color: var(--muted);
+}
+
+.chrom-stat-pill.missing_from_file i,
+.chrom-marker-dot.missing_from_file {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(130, 136, 176, 0.48);
+  border-style: dotted;
+}
+
+.chrom-marker-list {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+}
+
+.chrom-marker-item {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.45rem 0.55rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.notes-grid article h3 {
+  margin-bottom: 0.45rem;
+}
+
+.loading-mask {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(31, 38, 36, 0.22);
+  backdrop-filter: blur(5px);
+  z-index: 999;
+}
+
+.loading-mask[hidden] {
+  display: none;
+}
+
+.loading-card {
+  min-width: 260px;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-lg);
+  background: rgba(251, 250, 255, 0.97);
+  border: 1px solid rgba(63, 74, 70, 0.12);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 0.7rem;
+  justify-items: center;
+}
+
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid rgba(143, 159, 232, 0.18);
+  border-top-color: var(--accent);
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero,
+  .summary-grid,
+  .glossary-grid,
+  .chromosome-grid,
+  .result-card-grid,
+  .dna-card-grid,
+  .gene-groups,
+  .gene-cards,
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .relationship-head,
+  .relationship-sequence,
+  .relationship-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chrom-graph-row {
+    grid-template-columns: 1fr;
+  }
+
+  .chrom-graph-summary {
+    justify-content: start;
+  }
+
+  .gene-group-head,
+  .gene-card-top,
+  .dna-card-top {
+    flex-direction: column;
+  }
+
+  h1 {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100vw - 1rem, 100%);
+    padding-top: 1rem;
+  }
+
+  .hero-copy,
+  .panel {
+    padding: 1rem;
+  }
+
+  .dropzone {
+    padding: 1.7rem 1rem;
+  }
+
+  .dropzone-title {
+    font-size: 1.7rem;
+  }
+
+  .panel-heading,
+  .disclosure-panel summary {
+    flex-direction: column;
+  }
+
+  .dna-copy-row {
+    grid-template-columns: 1fr;
+  }
+
+  .table-controls {
+    width: 100%;
+    min-width: 0;
+  }
+
+  th,
+  td {
+    padding: 0.78rem 0.65rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .dna-card-grid,
+  .gene-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dna-card,
+  .gene-card {
+    padding: 0.82rem;
+  }
+
+  .gene-card {
+    gap: 0.58rem;
+  }
+
+  .dna-card {
+    gap: 0.68rem;
+  }
+
+  .gene-card-block {
+    padding: 0.56rem 0.62rem;
+  }
+
+  .dna-study-pill {
+    padding: 0.3rem 0.54rem;
+    font-size: 0.74rem;
+  }
+}

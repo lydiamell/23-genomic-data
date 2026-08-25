@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exploration MS-associated variants</title>
+    <link rel="stylesheet" href="./styles.css?v=20260825simpleupload" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">23andMe file viewer</p>
+          <h1>Exploration MS-associated variants</h1>
+          <p class="hero-purpose">
+            More than 200 genetic loci have been linked with multiple sclerosis
+            research and may relate to different biological pathways. This page
+            introduces a short selection of commonly discussed markers.
+          </p>
+          <p class="lede">
+            Drop your raw 23andMe file into this page to compare it with a
+            selected research list of multiple-sclerosis markers.
+          </p>
+        </div>
+
+        <section class="panel upload-panel" id="upload-panel">
+          <h2 id="upload-heading">Upload your 23andMe file</h2>
+
+          <label class="dropzone" id="dropzone" for="genome-file">
+            <input
+              id="genome-file"
+              class="visually-hidden"
+              type="file"
+              accept=".txt,text/plain"
+            />
+            <span class="dropzone-title" id="upload-prompt">Drop your file or click to browse</span>
+          </label>
+
+          <div class="file-status">
+            <p id="status-text">Select a .txt file to begin.</p>
+            <p id="status-detail" class="status-detail"></p>
+          </div>
+        </section>
+      </header>
+
+      <main class="main-flow">
+        <section class="panel glossary-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Words to know</p>
+              <h2>Small science words used on this page</h2>
+            </div>
+            <p class="panel-meta">Short definitions before you read the results</p>
+          </div>
+          <div class="glossary-grid">
+            <article class="glossary-card">
+              <p class="glossary-term">Multiple sclerosis (MS)</p>
+              <p>
+                A disease where the immune system attacks parts of the brain
+                and spinal cord.
+              </p>
+              <div class="glossary-visual" aria-hidden="true">
+                <svg class="glossary-figure" viewBox="0 0 220 110" role="img">
+                  <rect x="0" y="0" width="220" height="110" rx="18" class="figure-bg"></rect>
+                  <path
+                    d="M18 55 C44 34, 72 34, 98 55 S152 76, 202 55"
+                    class="figure-nerve-glow"
+                  ></path>
+                  <path
+                    d="M18 55 C44 34, 72 34, 98 55 S152 76, 202 55"
+                    class="figure-axon"
+                  ></path>
+                  <g class="figure-myelin">
+                    <ellipse cx="48" cy="45" rx="18" ry="13"></ellipse>
+                    <ellipse cx="82" cy="42" rx="18" ry="13"></ellipse>
+                    <ellipse cx="116" cy="58" rx="18" ry="13"></ellipse>
+                    <ellipse cx="172" cy="62" rx="18" ry="13"></ellipse>
+                  </g>
+                  <ellipse cx="145" cy="63" rx="16" ry="11" class="figure-myelin-gap"></ellipse>
+                  <circle cx="145" cy="63" r="4" class="figure-nerve-core"></circle>
+                </svg>
+              </div>
+            </article>
+            <article class="glossary-card">
+              <p class="glossary-term">SNP</p>
+              <p>
+                A very small DNA change at one letter of the genome. Many
+                consumer DNA markers are SNPs.
+              </p>
+              <div class="glossary-visual glossary-visual-snp" aria-hidden="true">
+                <svg class="glossary-figure" viewBox="0 0 220 110" role="img">
+                  <rect x="0" y="0" width="220" height="110" rx="18" class="figure-bg"></rect>
+                  <rect x="88" y="18" width="44" height="74" rx="18" class="figure-highlight"></rect>
+                  <line x1="30" y1="34" x2="190" y2="34" class="figure-line"></line>
+                  <line x1="30" y1="76" x2="190" y2="76" class="figure-line"></line>
+                  <g class="figure-base-row">
+                    <circle cx="44" cy="34" r="13"></circle>
+                    <circle cx="80" cy="34" r="13"></circle>
+                    <circle cx="110" cy="34" r="13" class="figure-base-focus"></circle>
+                    <circle cx="140" cy="34" r="13"></circle>
+                    <circle cx="176" cy="34" r="13"></circle>
+                    <text x="44" y="39">A</text>
+                    <text x="80" y="39">C</text>
+                    <text x="110" y="39" class="figure-text-invert">G</text>
+                    <text x="140" y="39">T</text>
+                    <text x="176" y="39">A</text>
+                  </g>
+                  <g class="figure-base-row">
+                    <circle cx="44" cy="76" r="13"></circle>
+                    <circle cx="80" cy="76" r="13"></circle>
+                    <circle cx="110" cy="76" r="13" class="figure-base-alt"></circle>
+                    <circle cx="140" cy="76" r="13"></circle>
+                    <circle cx="176" cy="76" r="13"></circle>
+                    <text x="44" y="81">A</text>
+                    <text x="80" y="81">C</text>
+                    <text x="110" y="81" class="figure-text-invert">A</text>
+                    <text x="140" y="81">T</text>
+                    <text x="176" y="81">A</text>
+                  </g>
+                </svg>
+              </div>
+            </article>
+            <article class="glossary-card">
+              <p class="glossary-term">Marker</p>
+              <p>
+                A marker is a short DNA sequence on a particular chromosome
+                with an identifiable location, so it can be defined and
+                compared at that exact spot.
+              </p>
+              <div class="glossary-visual" aria-hidden="true">
+                <svg class="glossary-figure" viewBox="0 0 220 110" role="img">
+                  <rect x="0" y="0" width="220" height="110" rx="18" class="figure-bg"></rect>
+                  <line x1="28" y1="58" x2="132" y2="58" class="figure-line"></line>
+                  <circle cx="52" cy="58" r="6" class="figure-mini-point"></circle>
+                  <circle cx="76" cy="58" r="6" class="figure-mini-point"></circle>
+                  <circle cx="100" cy="58" r="6" class="figure-mini-point"></circle>
+                  <circle cx="124" cy="58" r="6" class="figure-mini-point focus"></circle>
+                  <line x1="124" y1="58" x2="162" y2="40" class="figure-connector"></line>
+                  <circle cx="178" cy="36" r="24" class="figure-zoom"></circle>
+                  <circle cx="178" cy="36" r="9" class="figure-base-focus"></circle>
+                  <line x1="194" y1="52" x2="210" y2="68" class="figure-handle"></line>
+                </svg>
+              </div>
+            </article>
+            <article class="glossary-card">
+              <p class="glossary-term">Locus / loci</p>
+              <p>
+                A locus is the specific physical position, or address, of a
+                gene or DNA marker on a chromosome. Loci means several of those
+                positions.
+              </p>
+              <div class="glossary-visual" aria-hidden="true">
+                <svg class="glossary-figure" viewBox="0 0 220 110" role="img">
+                  <rect x="0" y="0" width="220" height="110" rx="18" class="figure-bg"></rect>
+                  <rect x="28" y="24" width="164" height="18" rx="9" class="figure-chromosome"></rect>
+                  <circle cx="96" cy="33" r="8" class="figure-base-focus"></circle>
+                  <line x1="96" y1="8" x2="96" y2="22" class="figure-connector"></line>
+                  <rect x="28" y="68" width="164" height="18" rx="9" class="figure-chromosome"></rect>
+                  <circle cx="60" cy="77" r="8" class="figure-base-alt"></circle>
+                  <circle cx="112" cy="77" r="8" class="figure-base-focus"></circle>
+                  <circle cx="160" cy="77" r="8" class="figure-base-alt"></circle>
+                  <line x1="60" y1="52" x2="60" y2="66" class="figure-connector"></line>
+                  <line x1="112" y1="52" x2="112" y2="66" class="figure-connector"></line>
+                  <line x1="160" y1="52" x2="160" y2="66" class="figure-connector"></line>
+                </svg>
+              </div>
+            </article>
+          </div>
+          <article class="relationship-diagram">
+            <div class="relationship-head">
+              <div>
+                <p class="glossary-term">How These Words Connect</p>
+                <h3>Chromosome to marker</h3>
+              </div>
+              <p class="relationship-copy">
+                A chromosome contains many addresses. A gene sits in one region,
+                and inside its DNA sequence there can be one named spot where a
+                letter changes.
+              </p>
+            </div>
+
+            <div class="relationship-flow" aria-hidden="true">
+              <span class="relationship-node">Chromosome</span>
+              <span class="relationship-arrow">→</span>
+              <span class="relationship-node">Locus</span>
+              <span class="relationship-arrow">→</span>
+              <span class="relationship-node">Gene</span>
+              <span class="relationship-arrow">→</span>
+              <span class="relationship-node emphasis">DNA sequence</span>
+            </div>
+
+            <div class="relationship-sequence">
+              <div class="sequence-card">
+                <span class="sequence-label">DNA letters at the same address</span>
+                <div class="sequence-rows" aria-hidden="true">
+                  <div class="sequence-row">
+                    <span class="sequence-base">A</span>
+                    <span class="sequence-base">C</span>
+                    <span class="sequence-base is-focus">G</span>
+                    <span class="sequence-base">T</span>
+                    <span class="sequence-base">C</span>
+                  </div>
+                  <div class="sequence-row">
+                    <span class="sequence-base">A</span>
+                    <span class="sequence-base">C</span>
+                    <span class="sequence-base is-alt">A</span>
+                    <span class="sequence-base">T</span>
+                    <span class="sequence-base">C</span>
+                  </div>
+                </div>
+                <p class="sequence-note">
+                  Same place, different letter. That one-letter sequence
+                  difference is an SNP.
+                </p>
+              </div>
+
+              <div class="relationship-detail-grid">
+                <article class="relationship-detail">
+                  <span class="relationship-detail-kicker">SNP</span>
+                  <strong>One-letter sequence difference</strong>
+                  <p>
+                    At the same DNA position, one person may have
+                    <span class="mono">G</span> and another may have
+                    <span class="mono">A</span>.
+                  </p>
+                </article>
+                <article class="relationship-detail">
+                  <span class="relationship-detail-kicker">Marker</span>
+                  <strong>The named spot that is tracked</strong>
+                  <p>
+                    A marker is the identifiable position used in the file,
+                    often with an rsID like <span class="mono">rs3135388</span>.
+                  </p>
+                </article>
+                <article class="relationship-detail">
+                  <span class="relationship-detail-kicker">Allele</span>
+                  <strong>Your version at that spot</strong>
+                  <p>
+                    The allele is the letter carried on each DNA copy at the
+                    marker, such as <span class="mono">A</span> or
+                    <span class="mono">G</span>.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel summary-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Overview</p>
+              <h2>At a glance</h2>
+            </div>
+          </div>
+          <div class="summary-grid" id="summary-grid"></div>
+        </section>
+
+        <section class="panel explanation-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Interpretation</p>
+              <h2>What this file says</h2>
+            </div>
+            <p class="panel-meta">Plain-language summary first</p>
+          </div>
+          <div id="result-explanation" class="result-explanation"></div>
+        </section>
+
+        <section class="panel dna-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Your DNA</p>
+              <h2>See the found marker letters</h2>
+            </div>
+            <p class="panel-meta">A visual view of the letters read at each found marker</p>
+          </div>
+          <div id="dna-snapshots" class="dna-snapshots"></div>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Detailed results</p>
+              <h2>Marker-by-marker view</h2>
+            </div>
+            <div class="table-controls">
+              <input
+                id="search-input"
+                class="search-input"
+                type="search"
+                placeholder="Search by marker, gene, or note"
+              />
+            </div>
+          </div>
+
+          <div class="filter-row" id="filter-row">
+            <button class="filter-chip" data-filter="all" type="button">
+              All
+            </button>
+            <button class="filter-chip active" data-filter="carrier" type="button">
+              Found
+            </button>
+            <button class="filter-chip" data-filter="no_match" type="button">
+              Not found
+            </button>
+            <button class="filter-chip" data-filter="no_call" type="button">
+              Not readable
+            </button>
+            <button class="filter-chip" data-filter="missing" type="button">
+              Missing from file
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>
+                    <span
+                      class="header-help"
+                      title="A marker is a short DNA sequence on a particular chromosome with an identifiable location, so it can be defined and compared at that exact spot."
+                      >Marker</span
+                    >
+                  </th>
+                  <th>Your file</th>
+                  <th>Research-associated letter</th>
+                  <th>Result</th>
+                  <th>Simple note</th>
+                </tr>
+              </thead>
+              <tbody id="results-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <details class="panel disclosure-panel genes-panel" open>
+          <summary>
+            <div>
+              <p class="section-label">Background</p>
+              <h2>Understand the pathways in simple words</h2>
+            </div>
+            <span class="summary-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="disclosure-body">
+            <div id="gene-groups" class="gene-groups"></div>
+          </div>
+        </details>
+
+        <details class="panel disclosure-panel chart-panel">
+          <summary>
+            <div>
+              <p class="section-label">Map</p>
+              <h2>See where the markers sit</h2>
+            </div>
+            <span class="summary-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="disclosure-body">
+            <div class="legend">
+              <span><i class="legend-pair full"><span></span><span></span></i> found on both copies</span>
+              <span><i class="legend-pair partial"><span></span><span></span></i> found on one copy</span>
+              <span><i class="legend-pair none"><span></span><span></span></i> not found</span>
+              <span><i class="legend-pair nocall"><span></span><span></span></i> not readable</span>
+              <span><i class="legend-pair missing"><span></span><span></span></i> missing from file</span>
+            </div>
+            <div id="chromosome-view" class="chromosome-view"></div>
+          </div>
+        </details>
+
+        <details class="panel disclosure-panel notes-panel">
+          <summary>
+            <div>
+              <p class="section-label">Limits</p>
+              <h2>What this page can and cannot tell you</h2>
+            </div>
+            <span class="summary-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="disclosure-body">
+            <div class="notes-grid">
+              <article>
+                <h3>Background reading</h3>
+                <p>
+                  This page compares your upload with a small list of common
+                  MS-related markers and rewrites the result in simpler
+                  language.
+                </p>
+                <div class="resource-list">
+                  <a
+                    class="inline-link"
+                    href="https://www.ncbi.nlm.nih.gov/books/NBK470155/"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    >The Genetics of Multiple Sclerosis (NCBI Bookshelf)</a
+                  >
+                  <a
+                    class="inline-link"
+                    href="https://pmc.ncbi.nlm.nih.gov/articles/PMC509257/"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    >MS background article in PMC</a
+                  >
+                  <a
+                    class="inline-link"
+                    href="https://www.verywellhealth.com/multiple-sclerosis-genetic-testing-5201481"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    >MS genetic testing overview in Verywell Health</a
+                  >
+                </div>
+              </article>
+              <article>
+                <h3>What it cannot do</h3>
+                <p>
+                  It cannot diagnose MS, predict who will get MS, or replace a
+                  doctor, MRI, spinal fluid testing, or other clinical work.
+                </p>
+              </article>
+              <article>
+                <h3>Why the result is limited</h3>
+                <p>
+                  A 23andMe raw file covers only part of the genome, and this
+                  viewer checks only a small fixed list of markers from older
+                  research literature.
+                </p>
+              </article>
+              <article>
+                <h3>Genes are only part of the picture</h3>
+                <p>
+                  MS risk is not explained by one gene alone. Research links MS
+                  with gene patterns plus environmental factors such as smoking,
+                  low vitamin D, adolescent obesity, and infections like
+                  Epstein-Barr virus.
+                </p>
+              </article>
+              <article>
+                <h3>If HLA testing was negative</h3>
+                <p>
+                  A negative HLA result means the strongest common HLA signal
+                  was not found, but it does not rule out MS by itself. This is
+                  because MS risk can still involve many non-HLA markers and
+                  environmental triggers.
+                </p>
+              </article>
+            </div>
+          </div>
+        </details>
+      </main>
+    </div>
+
+    <div class="loading-mask" id="loading-mask" hidden>
+      <div class="loading-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loading-text">Parsing genome file…</p>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js?v=20260825simpleupload"></script>
+  </body>
+</html>
